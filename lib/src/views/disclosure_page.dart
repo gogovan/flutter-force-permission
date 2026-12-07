@@ -27,8 +27,8 @@ class DisclosurePage extends StatefulWidget {
   const DisclosurePage.stub({
     required this.permissionConfig,
     required this.permissionStatuses,
-    required service,
-    required resumed,
+    required TestStub service,
+    required StreamController<bool> resumed,
     this.onDone,
     super.key,
   })  : _service = service,
