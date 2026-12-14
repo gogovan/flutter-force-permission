@@ -9,6 +9,13 @@ jobs:
       - uses: actions/checkout@v3
       - uses: subosito/flutter-action@v2
         with:
+          # EPT-5318: pin to the version .fvmrc declares. On 'stable' this job
+          # follows whatever Flutter ships today, and `flutter analyze
+          # --fatal-infos` then fails on SDK-level deprecations the package has
+          # not migrated to yet — after 3.47 that is package:flutter/material.dart
+          # giving way to package:material_ui. CI should test the version the
+          # package targets, not a moving one.
+          flutter-version: '3.47.0'
           channel: 'stable'
 
       - name: Install dependencies

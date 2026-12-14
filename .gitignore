@@ -88,3 +88,7 @@ app.*.map.json
 metrics-results/
 coverage/
 analyzer-output.txt
+
+# FVM Version Cache
+.fvm/
+.vscode/
